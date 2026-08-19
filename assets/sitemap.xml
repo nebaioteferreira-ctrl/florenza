@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trocar DOMINIO-A-DEFINIR.com.br pelo domínio real e atualizar as datas a cada publicação.
+     A URL /cardapio/ só deve entrar no sitemap depois que os itens e preços forem preenchidos
+     e o noindex daquela página for removido. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://DOMINIO-A-DEFINIR.com.br/</loc>
+    <lastmod>2026-08-19</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://DOMINIO-A-DEFINIR.com.br/delivery/</loc>
+    <lastmod>2026-08-19</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://DOMINIO-A-DEFINIR.com.br/sobre/</loc>
+    <lastmod>2026-08-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://DOMINIO-A-DEFINIR.com.br/contato/</loc>
+    <lastmod>2026-08-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+</urlset>

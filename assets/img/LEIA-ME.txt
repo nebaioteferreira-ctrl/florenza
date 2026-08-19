@@ -1,0 +1,65 @@
+PASTA DE IMAGENS — Pizzaria e Restaurante Florenza
+==================================================
+
+As páginas já apontam para os arquivos abaixo. Basta salvar as fotos
+com EXATAMENTE estes nomes dentro desta pasta.
+
+ARQUIVOS QUE O SITE JÁ USA
+--------------------------
+
+pizza-saindo-do-forno-a-lenha.jpg     (1600x900 — HERO da Home)
+  ALT: Pizza sendo retirada do forno a lenha aceso na Pizzaria Florenza
+  Foto: a pizza na pá com a chama alta ao fundo. Cortar em 16:9.
+
+forno-a-lenha-tijolos-pizzaria-florenza.jpg   (1200x800)
+  ALT: Forno a lenha de tijolos da Pizzaria Florenza, em Massaguaçu, com pizza entrando na pá
+  Foto: o forno de tijolos com o arco. É a foto-assinatura da marca.
+
+pizza-quatro-sabores.jpg              (800x800 na Home / 1200x800 no cardápio)
+  ALT: Pizza grande dividida em quatro sabores servida na Pizzaria Florenza
+
+pizza-doce-chocolate-com-morango.jpg  (800x800 / 1200x800)
+  ALT: Pizza doce de chocolate com granulado e morangos na caixa
+
+esfihas-abertas-no-forno.jpg          (800x800 / 1200x800)
+  ALT: Esfihas abertas assando na pá dentro do forno a lenha
+
+pizza-broto-quatro-pedacos.jpg        (800x800 / 1200x800)
+  ALT: Pizza broto de quatro pedaços servida na caixa individual
+
+pizza-na-caixa-para-delivery.jpg      (1200x800 — página /delivery/)
+  ALT: Pizza embalada na caixa para entrega, ao lado do forno a lenha
+
+favicon.png                           (32x32)
+apple-touch-icon.png                  (180x180)
+  Usar o logo redondo da Florenza.
+
+
+FOTOS DISPONÍVEIS QUE AINDA NÃO ESTÃO NO SITE
+---------------------------------------------
+Guardar com estes nomes para usar nas próximas páginas:
+
+pizza-presunto-queijo-azeitona.jpg
+pizza-calabresa-com-catupiry.jpg
+pizza-na-pa-dentro-do-forno.jpg
+caixa-de-esfihas-variadas.jpg
+pizza-doce-meio-a-meio.jpg
+
+
+FOTOS QUE AINDA PRECISAM SER TIRADAS
+------------------------------------
+fachada-pizzaria-florenza-massaguacu.jpg   -> /contato/ e Perfil da Empresa no Google
+salao-mesas-externas-florenza.jpg          -> /contato/ e Home
+almoco-florenza.jpg                        -> futura página /almoco/
+massa-sendo-aberta.jpg                     -> /sobre/ e blog (opcional, alto valor)
+
+
+REGRAS TÉCNICAS
+---------------
+- Formato: AVIF ou WebP (JPG só como último recurso).
+- Peso: até 150 KB por imagem; o hero pode ir até 250 KB.
+- NÃO usar a arte publicitária da pizza na rede do gol no site.
+  Ela é composição de marketing, não foto real — serve para Instagram
+  e para publicações do Perfil da Empresa no Google em dia de jogo.
+- Guardar os originais verticais 4:5 em outra pasta: eles continuam
+  servindo para Instagram e para as publicações do Google.

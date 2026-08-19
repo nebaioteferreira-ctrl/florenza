@@ -1,0 +1,14 @@
+﻿# UMA LINHA POR FOTO:   arquivo-original.jpg = nome-final-do-site.jpg
+# Coloque as fotos em img\originais\ e depois rode preparar-imagens.ps1
+#
+# Nomes finais que o site já usa:
+#   pizza-saindo-do-forno-a-lenha.jpg          (hero da Home - pizza na pa com a chama alta)
+#   forno-a-lenha-tijolos-pizzaria-florenza.jpg (o forno de tijolos com o arco)
+#   pizza-quatro-sabores.jpg
+#   pizza-doce-chocolate-com-morango.jpg
+#   esfihas-abertas-no-forno.jpg
+#   pizza-broto-quatro-pedacos.jpg
+#   pizza-na-caixa-para-delivery.jpg
+#
+# Exemplo:
+# IMG_1234.jpg = pizza-saindo-do-forno-a-lenha.jpg
