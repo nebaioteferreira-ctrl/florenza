@@ -1,96 +1,56 @@
-# Site — Pizzaria e Restaurante Florenza (Massaguaçu, Caraguatatuba)
+# LEIA-ME — Site Florenza (reconstrução com psicologia das cores)
 
-Site estático, sem framework e sem build. É só subir os arquivos para a
-hospedagem. Um único CSS e um único JS, ambos com menos de 10 KB.
+## O que é isto
+Site estático completo (5 páginas), reconstruído com uma paleta de cores pensada
+para o negócio — ver rationale completo no chat / seção "Paleta" abaixo.
+Sem framework, sem build, sem requisição externa. CSS + JS = ~15KB juntos.
 
 ## Estrutura
-
 ```
 /index.html            Home
-/cardapio/index.html   Cardápio  (está com noindex — ver abaixo)
+/cardapio/index.html   Cardápio — 91 sabores de pizza + esfihas + lanches (dados reais)
 /delivery/index.html   Delivery e área de entrega
+/sobre/index.html      Nossa história
 /contato/index.html    Endereço, horários, reservas
-/404.html              Página de erro personalizada
+/404.html
 /robots.txt
 /sitemap.xml
-/assets/style.css      CSS único
-/assets/main.js        Status aberto/fechado, mapa sob demanda, eventos GA4
-/img/                  Imagens (ver img/LEIA-ME.txt)
+/assets/style.css
+/assets/main.js
+/img/                  17 fotos reais do Instagram, já em WebP + AVIF
 ```
 
-## ANTES DE PUBLICAR — checklist
+## Antes de publicar
+1. **Domínio** — trocar `DOMINIO-A-DEFINIR.com.br` (canonical, OG, schema, sitemap, robots).
+2. **Coordenadas** — trocar `"PREENCHER"` no schema da Home (latitude/longitude).
+3. **Avaliações da Home** — a seção "O que dizem nossos clientes" está de propósito
+   sem depoimentos. Cole 3 avaliações reais do Google (nome + mês) no lugar do
+   comentário `<!-- CONFIRMAR COM O CLIENTE -->` em `index.html`. Nunca inventar.
+4. **Cardápio → noindex** — a página está com `noindex,follow` até confirmar:
+   - a regra exata do "pizza de dois sabores" (o flyer diz que não cobra o valor
+     do sabor mais caro, mas não diz qual valor cobra);
+   - se os preços de esfiha (flyer de 09/02/2024) ainda valem — são bem mais
+     antigos que os de pizza (dez/2025) e lanches (mar/2026).
+   Depois de confirmar os dois pontos, trocar `noindex,follow` por `index,follow`
+   no `<meta name="robots">` de `cardapio/index.html`.
+5. **Facebook URL** — o `sameAs` do schema da Home está com um link placeholder
+   do Facebook. Trocar pela URL real da página "Pizzaria Florenza | Caraguatatuba SP".
+6. **GA4** — colar o snippet antes de `</head>` nas 5 páginas. Os eventos
+   (`clique_whatsapp`, `clique_telefone`, `clique_rota`, `abrir_cardapio`) já
+   disparam via `dataLayer.push` em `main.js` — é só marcar como conversão no GA4.
+7. **HTTPS + 301** — como já estava no checklist original.
+8. **Fotos que ainda faltam** (nenhuma das novas cobre isso): salão/mesas
+   externas, fachada externa, fotos do almoço, broto fechado na caixa.
 
-1. **Domínio.** Todos os arquivos usam o texto `DOMINIO-A-DEFINIR.com.br`.
-   Substitua em todos eles pelo domínio real (canonical, Open Graph, schema,
-   sitemap e robots). `pizzariaflorenza.com.br` pertence à marca homônima de
-   Santa Catarina — verifique disponibilidade de algo como
-   `florenzacaragua.com.br` ou `florenzamassaguacu.com.br`.
+## Paleta (psicologia das cores) — resumo técnico
+| Token | Hex | Papel | Por quê |
+|---|---|---|---|
+| `--brasa` | `#C1440E` | CTA primário (Pedir no WhatsApp) | Laranja-brasa, não vermelho de fast-food — apetite e urgência, tirado da cor real das brasas do forno da casa |
+| `--chama` | `#E8A33D` | Selo aberto/fechado, destaques | Âmbar de chama — acolhimento, calor, "tá aberto" |
+| `--pinheiro` | `#1F4A38` | Nav, CTA secundário (ligar/rota) | Verde da própria marca Florenza — confiança, tradição |
+| `--forno` | `#201811` | Fundo escuro, texto, rodapé | Interior do forno à noite — deixa o fogo das fotos ser o único elemento saturado |
+| `--massa` | `#FAF3E7` | Fundo geral | Cor de massa crua — artesanal, nunca branco de e-commerce |
 
-2. **Imagens.** Salve as fotos em `/img/` com os nomes exatos listados em
-   `img/LEIA-ME.txt`. Sem isso as páginas abrem, mas ficam sem foto.
-
-3. **Coordenadas.** Em `index.html`, no bloco de schema, troque
-   `"latitude": "PREENCHER"` e `"longitude": "PREENCHER"` pelas coordenadas
-   reais (clique com o botão direito no ponto exato dentro do Google Maps).
-
-4. **Avaliações.** Na Home, na seção "O que dizem nossos clientes", troque as
-   duas citações por três avaliações atuais copiadas do Perfil da Empresa no
-   Google, com o primeiro nome e o mês de cada uma.
-   **Não** adicione `aggregateRating` ao schema: a avaliação é de terceiro e
-   marcação autorreferente de review viola as diretrizes do Google.
-
-5. **Cardápio.** A página `/cardapio/` está com
-   `<meta name="robots" content="noindex,follow">` de propósito, porque os
-   itens e preços ainda não existem. Depois de preencher todos os blocos
-   marcados com a caixa vermelha `PREENCHER`:
-   - troque o noindex por `index,follow,max-image-preview:large`;
-   - ative o bloco de schema `Menu` que está comentado no fim do arquivo;
-   - acrescente a URL ao `sitemap.xml`.
-
-6. **HTTPS obrigatório** e redirecionamento 301 de http para https e de
-   www para sem-www (ou o contrário — escolha um e mantenha).
-
-7. **404.** Configure a hospedagem para servir `/404.html` com status HTTP 404.
-
-## Analytics
-
-O `main.js` já dispara os eventos de conversão. Basta colar o snippet do
-Google Analytics 4 antes de `</head>` em cada página. Eventos enviados:
-
-| Evento | Quando |
-|---|---|
-| `clique_whatsapp` | qualquer link `wa.me` (com o parâmetro `contexto` do bloco) |
-| `clique_telefone` | qualquer link `tel:` |
-| `clique_rota` | links do Google Maps |
-| `abrir_cardapio` | links para `/cardapio/` |
-
-Marque os quatro como conversão no GA4. E coloque **UTM nos links do Perfil
-da Empresa no Google** (site, publicações e botão de pedido) para separar o
-tráfego do GBP do orgânico comum.
-
-## Regras de conteúdo deste projeto
-
-- **Nunca publicar taxa de entrega** em nenhuma página. Valores de entrega são
-  tratados apenas no WhatsApp, no momento do pedido. (Decisão do cliente.)
-- **Não afirmar tempo médio de entrega** enquanto não houver um número real.
-- **Não afirmar ano de fundação nem "X anos de tradição".** Os vídeos com essa
-  frase que aparecem na busca são das Florenzas homônimas de Santa Catarina.
-- O rodapé traz a frase de desambiguação de entidade em todas as páginas.
-  Ela é pequena, mas é o que ensina o Google e os mecanismos de IA a separarem
-  esta casa das homônimas de outros estados. **Não remover.**
-
-## Páginas ainda não construídas
-
-| Página | Falta |
-|---|---|
-| `/almoco/` | informações da operação do almoço (prato feito, self-service, marmita, prato do dia) |
-| `/sobre/` | história da casa: quem fundou, há quanto tempo está no bairro, quem toca a cozinha |
-| `/blog/` | fase 2, só depois de 90 dias de dados no Search Console |
-
-## Ações no Perfil da Empresa no Google (independem do site)
-
-1. Corrigir o horário: está 23:30 / entrega até 23:00. O correto é **00:00**.
-2. Trocar o campo "Site" — hoje aponta para o Instagram — pelo domínio novo.
-3. Subir as fotos do forno e das pizzas doces, categorizadas.
-4. Avaliar adicionar categoria secundária "Restaurante", já que a operação de
-   almoço existe e hoje não é sinalizada.
+Elemento-assinatura: o selo "aberto agora" pulsa como uma brasa (respeitando
+`prefers-reduced-motion`), e o hero da Home nasce de dentro de um arco escuro
+(referência direta ao arco de tijolos do forno a lenha da casa).
