@@ -55,3 +55,51 @@ Se preferir que essa camada seja removida até a etapa própria, é rápido.
 - Artigos do blog (estrutura pronta, 7 pautas locais já listadas).
 - Horário: o Google mostra segunda fechada e 23h30; o site usa o horário que
   você confirmou (todos os dias, 18h30–00h00). Vale alinhar os dois.
+
+## Conversão — atualização
+- **Cardápio clicável**: os 110 "Consultar valores" viraram links diretos para o
+  WhatsApp, cada um com o sabor já preenchido na mensagem
+  (ex.: "Oi! Quero consultar o valor da pizza Marguerita."). O cliente chega na
+  conversa já dizendo o que quer, sem precisar digitar.
+- **Botão flutuante do WhatsApp** em todas as 11 páginas (inclusive a 404).
+  No mobile ele sobe para 84px do rodapé, para não colidir com a barra fixa —
+  testado, não há sobreposição.
+- Todos os novos links já são rastreados pelo evento `clique_whatsapp` do
+  `main.js`, com o parâmetro `contexto` (`item_cardapio`, `botao_flutuante`).
+
+### Ponto de atenção: CTA duplicado no mobile
+No celular, o botão flutuante e o "Pedir agora" da barra fixa levam ao mesmo
+lugar, e o flutuante passa por cima do conteúdo ao rolar. Funciona, mas é
+redundante. Se quiser deixar só a barra no celular, basta adicionar em
+`assets/style.css`:
+
+```css
+@media (max-width: 900px) { .wpp-flutuante { display: none; } }
+```
+
+## Logo da marca — integrado
+O logo oficial foi recortado do arquivo enviado (fundo removido, círculo com
+antialias) e aplicado em:
+- **Cabeçalho** de todas as 11 páginas, ao lado do nome e do descritor
+  "Massaguaçu · Caraguatatuba".
+- **Rodapé**, junto ao nome completo da empresa.
+- **Favicon** (`/favicon.ico` multi-tamanho 16/32/48) e **apple-touch-icon**
+  (180px), para o ícone na aba do navegador e na tela inicial do celular.
+- **Campo `logo` do schema** `Restaurant` (antes apontava para uma foto de pizza).
+
+Arquivos gerados em `/img/`: `logo-florenza-512/256/128` em PNG e WebP,
+`apple-touch-icon.png`, `favicon-32.png`. O WebP de 128px tem 8,5 KB.
+
+### Paleta ajustada às cores reais da marca
+Amostrei as cores diretamente do logo e corrigi dois tokens que estavam
+"de ouvido":
+- `--pinheiro` era `#1F4A38` (verde azulado). Agora `#35573A`, derivado do verde
+  real do logo (`#3E633A`), levemente escurecido para garantir contraste.
+- Novo token `--vinho: #730506`, o bordô do logo — agora usado na borda do
+  cabeçalho, no lugar do laranja, para o logo assentar no topo escuro.
+- `--chama` (`#E8A33D`) já coincidia com o dourado do logo, então ficou.
+- `--brasa` segue no CTA: laranja converte melhor em botão que o bordô, que é
+  escuro demais para superfície de ação.
+
+Contraste verificado: verde sobre creme **7,39:1** e vinho sobre creme
+**10,86:1** — ambos acima do mínimo AA (4,5:1), com folga para AAA.

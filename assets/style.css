@@ -25,8 +25,11 @@
   --brasa: #C1440E;
   --brasa-escura: #9c3509;
   --chama: #E8A33D;
-  --pinheiro: #1F4A38;
-  --pinheiro-claro: #2c6650;
+  /* verde e vinho amostrados diretamente do logo da casa */
+  --pinheiro: #35573A;
+  --pinheiro-claro: #4a7550;
+  --verde-marca: #3E633A;
+  --vinho: #730506;
   --forno: #201811;
   --massa: #FAF3E7;
   --massa-escura: #f0e4d0;
@@ -85,15 +88,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 header.topo {
   background: var(--forno);
   color: var(--massa);
-  padding: 14px 0;
+  padding: 10px 0;
   position: sticky; top: 0; z-index: 40;
-  border-bottom: 3px solid var(--brasa);
+  border-bottom: 3px solid var(--vinho);
 }
 header.topo .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.marca { font-family: var(--serif); font-size: 1.3rem; color: var(--branco); text-decoration: none; display: flex; align-items: baseline; gap: 8px; }
-.marca strong { color: var(--chama); }
-nav.principal { display: flex; gap: 15px; align-items: center; }
-nav.principal a { color: var(--massa); text-decoration: none; font-size: .88rem; white-space: nowrap; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+.marca { font-family: var(--serif); font-size: 1.25rem; color: var(--branco); text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.1; }
+.marca img { width: 44px; height: 44px; display: block; flex: none; }
+.marca strong { color: var(--chama); font-weight: 600; }
+.marca .marca-texto { display: flex; flex-direction: column; white-space: nowrap; }
+.marca .marca-sub { font-family: var(--sans); font-size: .6rem; letter-spacing: .09em; text-transform: uppercase; color: var(--fumaca); white-space: nowrap; }
+@media (max-width: 420px) {
+  .marca { font-size: 1.02rem; gap: 8px; }
+  .marca img { width: 38px; height: 38px; }
+  .marca .marca-sub { font-size: .55rem; letter-spacing: .06em; }
+}
+nav.principal { display: flex; gap: 13px; align-items: center; }
+nav.principal a { color: var(--massa); text-decoration: none; font-size: .85rem; white-space: nowrap; border-bottom: 2px solid transparent; padding-bottom: 2px; }
 nav.principal a:hover, nav.principal a[aria-current="page"] { border-color: var(--chama); color: var(--chama); }
 .menu-mobile { display: none; position: relative; }
 .menu-mobile summary {
@@ -281,7 +292,14 @@ details.categoria summary .contagem { font-size: .8rem; color: var(--fumaca); fo
 .item-cardapio { padding: 14px 18px; border-top: 1px solid var(--borda); }
 .item-cardapio .linha-item { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 .item-cardapio h4 { margin: 0; font-size: 1.02rem; font-family: var(--sans); font-weight: 700; }
-.item-cardapio .precos { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--brasa-escura); font-size: .95rem; }
+.item-cardapio .precos {
+  white-space: nowrap; font-weight: 700; color: var(--brasa-escura); font-size: .9rem;
+  text-decoration: none; border: 1px solid var(--borda); border-radius: 999px;
+  padding: 6px 13px; transition: background .15s ease, border-color .15s ease;
+}
+a.item-cardapio .precos, .item-cardapio a.precos:hover {
+  background: var(--brasa); border-color: var(--brasa); color: var(--branco);
+}
 .item-cardapio .ingredientes { color: var(--fumaca); font-size: .9rem; margin-top: 2px; }
 .aviso-preco { font-size: .78rem; color: var(--fumaca); font-weight: 400; }
 
@@ -315,10 +333,31 @@ details.faq p { padding: 0 4px 14px; color: var(--fumaca); }
 
 /* ---------- rodapé ---------- */
 footer.rodape { background: var(--forno); color: var(--massa-escura); padding: 36px 0 24px; font-size: .9rem; }
+footer.rodape .rodape-marca { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+footer.rodape .rodape-marca img { width: 62px; height: 62px; display: block; flex: none; }
 footer.rodape a { color: var(--chama); }
 footer.rodape .desambiguacao { border-top: 1px solid rgba(255,255,255,.15); margin-top: 22px; padding-top: 18px; color: var(--fumaca); font-size: .82rem; }
 footer.rodape nav { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
 footer.rodape nav a { text-decoration: none; }
+
+/* ---------- botão flutuante do WhatsApp ---------- */
+.wpp-flutuante {
+  position: fixed; right: 18px; bottom: 22px; z-index: 55;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.32);
+  transition: transform .15s ease;
+}
+.wpp-flutuante:hover { transform: scale(1.06); }
+.wpp-flutuante:active { transform: scale(.95); }
+.wpp-flutuante svg { width: 32px; height: 32px; fill: #fff; display: block; }
+/* no mobile, sobe para não colidir com a barra fixa inferior */
+@media (max-width: 900px) {
+  .wpp-flutuante { bottom: 84px; right: 14px; width: 52px; height: 52px; }
+  .wpp-flutuante svg { width: 29px; height: 29px; }
+}
+@media (prefers-reduced-motion: reduce) { .wpp-flutuante { transition: none; } }
 
 /* ---------- utilidades ---------- */
 .centro { text-align: center; }
