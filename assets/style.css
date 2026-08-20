@@ -366,3 +366,72 @@ footer.rodape nav a { text-decoration: none; }
 .mapa-embed { width: 100%; aspect-ratio: 4/3; border: 0; border-radius: var(--radius); display: none; }
 .mapa-embed.ativo { display: block; }
 .btn-mapa { margin-top: 10px; }
+
+/* ==========================================================================
+   BLOG — classes exclusivas, prefixadas .blog-*
+   Nada aqui altera seletores usados fora de /blog/.
+   ========================================================================== */
+.blog-breadcrumb { font-size: .82rem; color: var(--fumaca); margin: 0 0 14px; }
+.blog-breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.blog-breadcrumb li::after { content: "/"; margin-left: 6px; color: var(--borda); }
+.blog-breadcrumb li:last-child::after { content: ""; }
+.blog-breadcrumb a { color: var(--pinheiro); text-decoration: none; }
+.blog-breadcrumb a:hover { text-decoration: underline; }
+.blog-breadcrumb [aria-current="page"] { color: var(--fumaca); }
+
+.blog-tag {
+  display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--vinho); background: rgba(115,5,6,.08);
+  border: 1px solid rgba(115,5,6,.2); padding: 4px 10px; border-radius: 999px;
+}
+
+.blog-destaque {
+  display: grid; gap: 0; background: var(--branco); border: 1px solid var(--borda);
+  border-radius: var(--radius); overflow: hidden; margin: 24px 0 28px;
+}
+@media (min-width: 780px) { .blog-destaque { grid-template-columns: 1.15fr 1fr; align-items: stretch; } }
+.blog-destaque img { width: 100%; height: 100%; min-height: 210px; object-fit: cover; display: block; }
+.blog-destaque-corpo { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.blog-destaque-corpo h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.blog-destaque-corpo h3 a { color: var(--forno); text-decoration: none; }
+.blog-destaque-corpo h3 a:hover { color: var(--vinho); }
+.blog-destaque-corpo p { color: var(--fumaca); font-size: .95rem; margin: 0; }
+
+.blog-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 22px 0; }
+.blog-card {
+  background: var(--branco); border: 1px solid var(--borda); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.blog-card img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; }
+.blog-card-corpo { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.blog-card-corpo h3 { margin: 0; font-size: 1.06rem; line-height: 1.25; }
+.blog-card-corpo h3 a { color: var(--forno); text-decoration: none; }
+.blog-card-corpo h3 a:hover { color: var(--vinho); }
+.blog-card-corpo p { color: var(--fumaca); font-size: .9rem; margin: 0; flex: 1; }
+.blog-leia-mais { font-weight: 600; font-size: .9rem; text-decoration: none; color: var(--pinheiro); }
+.blog-leia-mais::after { content: " →"; }
+
+.blog-meta { font-size: .82rem; color: var(--fumaca); margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.blog-meta time { font-variant-numeric: tabular-nums; }
+
+.blog-artigo { max-width: 660px; }
+.blog-artigo h2 { margin-top: 1.6em; }
+.blog-artigo h3 { margin-top: 1.3em; font-size: 1.05rem; }
+.blog-artigo ul:not(.fatos) { padding-left: 20px; margin: 0 0 1em; }
+.blog-artigo ul:not(.fatos) li { margin-bottom: .5em; }
+.blog-artigo figure { margin: 22px 0; }
+.blog-artigo figure img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); display: block; }
+.blog-artigo figcaption { font-size: .8rem; color: var(--fumaca); margin-top: 7px; }
+
+.blog-cta {
+  background: var(--branco); border: 1px solid var(--borda); border-left: 4px solid var(--vinho);
+  border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 22px; margin: 32px 0 10px;
+}
+.blog-cta h2 { margin: 0 0 6px; font-size: 1.12rem; }
+.blog-cta p { color: var(--fumaca); font-size: .93rem; margin: 0 0 14px; }
+
+.blog-relacionados { border-top: 1px solid var(--borda); margin-top: 34px; padding-top: 22px; }
+.blog-relacionados h2 { font-size: 1.1rem; margin-bottom: 10px; }
+.blog-relacionados ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.blog-relacionados a { color: var(--pinheiro); font-weight: 600; text-decoration: none; font-size: .93rem; }
+.blog-relacionados a:hover { text-decoration: underline; }
