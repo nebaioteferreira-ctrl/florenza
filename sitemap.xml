@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://DOMINIO-A-DEFINIR.com.br/</loc></url>
+  <url><loc>https://DOMINIO-A-DEFINIR.com.br/pizzaria-massaguacu/</loc></url>
+  <url><loc>https://DOMINIO-A-DEFINIR.com.br/restaurante-massaguacu/</loc></url>
+  <url><loc>https://DOMINIO-A-DEFINIR.com.br/almoco-massaguacu/</loc></url>
+  <url><loc>https://DOMINIO-A-DEFINIR.com.br/pizza-forno-a-lenha/</loc></url>
   <url><loc>https://DOMINIO-A-DEFINIR.com.br/cardapio/</loc></url>
   <url><loc>https://DOMINIO-A-DEFINIR.com.br/delivery/</loc></url>
   <url><loc>https://DOMINIO-A-DEFINIR.com.br/sobre/</loc></url>
   <url><loc>https://DOMINIO-A-DEFINIR.com.br/contato/</loc></url>
+  <url><loc>https://DOMINIO-A-DEFINIR.com.br/blog/</loc></url>
 </urlset>
